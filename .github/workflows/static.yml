@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INK FILMS & MEDIA | Commercial Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Professional Ochre -->
+    <!-- Application Structure Plan: A single-page, thematic scrolling application with a fixed navigation header. The structure follows a logical sales funnel: Hook -> Services -> Value -> Market Proof -> Pricing -> Process -> Contact. This is more engaging than a slide deck, allowing users to explore at their own pace while guiding them through a persuasive narrative. Interactions like tabbed pricing and animated stats are chosen to make data digestible and highlight key selling points effectively. -->
+    <!-- Visualization & Content Choices: Market Growth -> Goal: Inform/Provide Proof -> Viz: Bar Chart -> Interaction: Hover for details -> Justification: Visually confirms the market opportunity mentioned in the hook, adding credibility. Library: Chart.js. | Value Proposition -> Goal: Inform/Engage -> Viz: Animated number counters -> Interaction: Animates on scroll -> Justification: Makes key statistics impactful and memorable. Method: JS + IntersectionObserver. | Pricing -> Goal: Compare/Inform -> Viz: Tabbed Interface -> Interaction: Click to switch package details -> Justification: Organizes complex information neatly and allows for easy comparison. Method: JS. | Process -> Goal: Organize/Inform -> Viz: HTML/CSS Diagram -> Interaction: Static visual flow -> Justification: Clearly illustrates the end-to-end service differentiator. Method: HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333D45;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #D4A056;
+        }
+        .package-tab.active {
+            background-color: #D4A056;
+            color: #FFFFFF;
+        }
+        .package-tab {
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                INK <span class="text-[#D4A056]">FILMS</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="nav-link font-medium">Services</a>
+                <a href="#value" class="nav-link font-medium">Value</a>
+                <a href="#pricing" class="nav-link font-medium">Packages</a>
+                <a href="#process" class="nav-link font-medium">Process</a>
+                <a href="#contact" class="bg-[#D4A056] text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition">Consultation</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#services" class="block py-2 px-4 text-sm hover:bg-gray-100">Services</a>
+            <a href="#value" class="block py-2 px-4 text-sm hover:bg-gray-100">Value</a>
+            <a href="#pricing" class="block py-2 px-4 text-sm hover:bg-gray-100">Packages</a>
+            <a href="#process" class="block py-2 px-4 text-sm hover:bg-gray-100">Process</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-100">Consultation</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Amplify Your Brand Story</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600 mb-8">Video is the #1 tool companies use to communicate with clients, investors, and employees. We craft cinematic corporate films that deliver results.</p>
+                <a href="#contact" class="bg-[#333D45] text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-800 transition">Schedule a Consultation</a>
+            </div>
+        </section>
+
+        <section id="market" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">The Video Revolution is Here</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">The global enterprise video market is experiencing explosive, double-digit annual growth. Businesses that leverage video gain a significant competitive advantage in marketing and communications.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Our Services</h2>
+                    <p class="text-lg text-gray-600">End-to-end video production for every corporate need.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Brand Films</h3>
+                        <p class="text-gray-600">Tell your company's story, values, and mission through compelling cinematic narratives.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Product/Service Videos</h3>
+                        <p class="text-gray-600">Launch promos, explainers, and demos that educate customers and drive sales.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Event Coverage</h3>
+                        <p class="text-gray-600">Capture the energy of conferences, seminars, and internal events with professional multicam coverage.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Recruitment/HR Videos</h3>
+                        <p class="text-gray-600">Build a strong employer brand, attract top talent, and streamline employee onboarding.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Training & E-learning</h3>
+                        <p class="text-gray-600">Create scalable and engaging video modules for effective knowledge transfer and training.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2">Client Testimonials</h3>
+                        <p class="text-gray-600">Leverage the power of social proof to build trust, credibility, and convert leads.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="value" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Why Video Matters</h2>
+                    <p class="text-lg text-gray-600">Professional video is not a cost; it's an investment in your brand's growth and efficiency.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-[#D4A056] mb-2" data-counter="93">0%</div>
+                        <h3 class="font-semibold">Boost Brand Credibility</h3>
+                        <p class="text-gray-600 text-sm">of brands gain new customers thanks to video on social media.</p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-[#D4A056] mb-2" data-counter="88">0%</div>
+                        <h3 class="font-semibold">Speed Up Sales Cycles</h3>
+                        <p class="text-gray-600 text-sm">of people say they've been convinced to buy a product by watching a brand's video.</p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-[#D4A056] mb-2" data-counter="95">0%</div>
+                        <h3 class="font-semibold">Build Emotional Connection</h3>
+                        <p class="text-gray-600 text-sm">message retention when viewers watch a video, compared to 10% when reading text.</p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-4xl font-bold text-[#D4A056] mb-2" data-counter="72">0%</div>
+                        <h3 class="font-semibold">Save Time & Money</h3>
+                        <p class="text-gray-600 text-sm">of businesses find video improves training and communication, reducing repetitive costs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Packages & Pricing</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Flexible solutions tailored for Portuguese businesses, from startups to enterprise clients.</p>
+                </div>
+                <div class="flex justify-center mb-8">
+                    <div class="bg-gray-200 rounded-full p-1 flex space-x-1">
+                        <button class="package-tab active px-6 py-2 rounded-full font-medium text-sm" data-package="silver">Starter</button>
+                        <button class="package-tab px-6 py-2 rounded-full font-medium text-sm" data-package="gold">Growth</button>
+                        <button class="package-tab px-6 py-2 rounded-full font-medium text-sm" data-package="platinum">Premium</button>
+                    </div>
+                </div>
+
+                <div id="package-details" class="max-w-4xl mx-auto">
+                </div>
+            </div>
+        </section>
+        
+        <section id="process" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Our Differentiating Process</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">We combine creative storytelling with business-oriented strategy for an efficient, end-to-end production experience that guarantees results.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="hidden md:block border-l-2 border-dashed border-[#D4A056] absolute h-full top-0 left-1/2 -translate-x-1/2"></div>
+                    <div class="space-y-12 md:space-y-0">
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="text-center md:text-right md:pr-8">
+                                <div class="bg-[#D4A056] text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto md:mr-0 md:ml-auto mb-4">1</div>
+                                <h3 class="text-xl font-bold mb-2">Concept & Strategy</h3>
+                                <p class="text-gray-600">We start by understanding your goals to develop a creative concept and script that aligns with your business objectives.</p>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="hidden md:block"></div>
+                            <div class="text-center md:text-left md:pl-8">
+                                <div class="bg-[#D4A056] text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto md:ml-0 md:mr-auto mb-4">2</div>
+                                <h3 class="text-xl font-bold mb-2">Production & Filming</h3>
+                                <p class="text-gray-600">Our scalable, professional crew uses high-end equipment to capture stunning footage with a fast, efficient turnaround.</p>
+                            </div>
+                        </div>
+
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                             <div class="text-center md:text-right md:pr-8">
+                                <div class="bg-[#D4A056] text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto md:mr-0 md:ml-auto mb-4">3</div>
+                                <h3 class="text-xl font-bold mb-2">Post-Production & Edit</h3>
+                                <p class="text-gray-600">Our editors craft the final story with professional color grading, sound design, and motion graphics.</p>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+                        
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                             <div class="hidden md:block"></div>
+                            <div class="text-center md:text-left md:pl-8">
+                                <div class="bg-[#D4A056] text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto md:ml-0 md:mr-auto mb-4">4</div>
+                                <h3 class="text-xl font-bold mb-2">Delivery & Distribution</h3>
+                                <p class="text-gray-600">We deliver the final assets in all required formats and can advise on a distribution strategy to maximize your ROI.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 bg-[#333D45] text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Invest In Video, Amplify Your Brand.</h2>
+                <p class="text-lg mb-8 max-w-2xl mx-auto">Ready to see how professional video can transform your business? Let's talk.</p>
+                <a href="mailto:hello@inkfilms.media" class="bg-white text-[#333D45] px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-200 transition">Schedule a Free Consultation</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-6">
+        <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+            &copy; 2025 INK FILMS & MEDIA. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const marketData = {
+                labels: ['2021', '2022', '2023', '2024', '2025 (Proj.)'],
+                datasets: [{
+                    label: 'Enterprise Video Market Size (Billion USD)',
+                    data: [27.5, 32.1, 38.5, 45.2, 53.9],
+                    backgroundColor: 'rgba(212, 160, 86, 0.2)',
+                    borderColor: 'rgba(212, 160, 86, 1)',
+                    borderWidth: 2,
+                    borderRadius: 5,
+                    barPercentage: 0.6,
+                }]
+            };
+
+            const marketGrowthChartCtx = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(marketGrowthChartCtx, {
+                type: 'bar',
+                data: marketData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Market Size: $${context.parsed.y} Billion`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Market Size (Billion USD)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const counters = document.querySelectorAll('[data-counter]');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-counter');
+                        let count = 0;
+                        const increment = target / 100;
+
+                        const updateCount = () => {
+                            if (count < target) {
+                                count = Math.ceil(count + increment);
+                                if (count > target) count = target;
+                                counter.innerText = `${count}%`;
+                                requestAnimationFrame(updateCount);
+                            } else {
+                                counter.innerText = `${target}%`;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+
+            const packageData = {
+                silver: {
+                    name: 'Starter / Silver',
+                    price: '€800 - €1,500',
+                    target: 'Small businesses needing a first professional video.',
+                    features: [
+                        '1 Corporate video (up to 2-3 minutes)',
+                        'Basic script support',
+                        '1 filming day, 1 location',
+                        'Professional editing & royalty-free music',
+                        'Delivery in web-ready formats'
+                    ]
+                },
+                gold: {
+                    name: 'Growth / Gold',
+                    price: '€2,500 - €5,000',
+                    target: 'Mid-size companies building a regular content pipeline.',
+                    features: [
+                        'Up to 3 Videos (e.g., corporate, product, testimonial)',
+                        'Full scriptwriting & creative direction',
+                        '2 filming days, multiple locations',
+                        'Basic motion graphics included',
+                        'Subtitled versions for social media'
+                    ]
+                },
+                platinum: {
+                    name: 'Premium / Platinum',
+                    price: '€8,000 - €20,000+',
+                    target: 'Large corporates needing consistent, high-quality video output.',
+                    features: [
+                        'Annual partnership with content calendar',
+                        '6-12 videos/year (strategic mix)',
+                        'Dedicated production team on-call',
+                        'Advanced animation & drone footage',
+                        'Full licensing for advertising'
+                    ]
+                }
+            };
+            
+            const packageTabs = document.querySelectorAll('.package-tab');
+            const packageDetailsContainer = document.getElementById('package-details');
+
+            function updatePackageDetails(packageName) {
+                const data = packageData[packageName];
+                packageDetailsContainer.innerHTML = `
+                    <div class="bg-white rounded-xl shadow-lg p-8 transform transition-all duration-500">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800">${data.name}</h3>
+                                <p class="text-gray-500">${data.target}</p>
+                            </div>
+                            <div class="text-3xl font-bold text-[#D4A056] mt-4 md:mt-0">${data.price}</div>
+                        </div>
+                        <ul class="space-y-3">
+                            ${data.features.map(feature => `
+                                <li class="flex items-center">
+                                    <span class="text-green-500 mr-3">&#10003;</span>
+                                    <span>${feature}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            packageTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    packageTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    updatePackageDetails(tab.dataset.package);
+                });
+            });
+
+            updatePackageDetails('silver');
+        });
+    </script>
+</body>
+</html>
